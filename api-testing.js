@@ -112,7 +112,7 @@ describe('API Testing menggunakan Mocha', function () {
 it('POST Add User - Positive Case', async function () {
 
     const userData = {
-        username: 'Nina',
+        username: `Nina${Date.now()}`,
         age: 34
     };
 
@@ -170,19 +170,16 @@ it('POST Add User - Negative Case', async function () {
     console.log('Negative Status:', response.status);
     console.log('Negative Response:', body || text);
 
-    // ASSERTION 1: API menolak data tidak valid
-    assert.ok(
-        response.status >= 400 && response.status < 500,
-        `Expected status 4xx, tetapi menerima ${response.status}`
-    );
+    // ASSERTION 1: Memeriksa status code
+    assert.strictEqual(response.status, 400);
 
-    // ASSERTION 2: Response error berupa JSON
+    // ASSERTION 2: Memastikan response berupa JSON
     assertJson(body, text);
 
-    // ASSERTION 3: Response memiliki informasi error
-    assert.ok(
-        Object.keys(body).length > 0,
-        'Response error kosong'
+    // ASSERTION 3: Memastikan pesan error sesuai
+    assert.strictEqual(
+        body.error,
+        'Missing username or age'
     );
 
     console.log('POST Add User Negative berhasil');
