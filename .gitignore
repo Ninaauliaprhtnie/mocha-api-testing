@@ -1,0 +1,13 @@
+# Folder library Node.js
+node_modules/
+
+# File berisi informasi rahasia
+.env
+.env.*
+
+# File log
+*.log
+
+# File sistem
+.DS_Store
+Thumbs.db
